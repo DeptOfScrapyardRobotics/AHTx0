@@ -2,31 +2,23 @@
 okf_version: "0.2"
 ---
 
-# dept-of-scrapyard-robotics/ahtx0 Knowledge Bundle
+# dept-of-scrapyard-robotics/ahtx0
 
-Package knowledge for `dept-of-scrapyard-robotics/ahtx0` (AHT10 / AHT20 / AHT30 temp+RH sensors, v0.7.x).
-Read this index first; open only the concepts needed for the task.
+AHT10, AHT20 and AHT30 temperature and humidity driver for `scrapyard-io/framework` 0.12. I2C, conjured from config, every command and read one checked transaction, every AHT20 and AHT30 frame checked by its CRC-8.
 
-**Trust rule:** Prefer `status: stable`. Treat `deprecated` as historical only. New agent-written concepts stay `status: draft` until a human verifies them.
-**Placement:** Package-root `.okf/` only — never under `src/`.
-**Links:** Concept cross-links use paths relative to each file.
-**Scope:** This package’s IC surface, Circuits catalog registration, profiles, and smoke sketch. Registry semantics live in `scrapyard-io/gpio-framework` — do not duplicate that bundle here. No tubes dependency.
-**Dist note:** `.okf/` and root `AGENTS.md` are `export-ignore` in `.gitattributes`.
+Read this index first, open only concepts task needs. Every concept `status: draft` until human verifies.
 
-# Orientation
+# Concepts
 
-* [Package (0.7)](orientation/package.md) - Composer identity, namespace, provider, dependencies.
+* [Package](overview.md) - identity, requires, classes, the three chips, errors.
+* [Measuring](measuring.md) - boot, the status byte, measure(), trigger() and collect(), the frame and its checksum, live timings.
+* [Wiring config](wiring-config.md) - circuits.aht* keys, the i2c() factory, provider merge, publish tag.
 
-# Core
+# Runbooks
 
-* [AHTx0 ICs](core/ahtx0.md) - SensorIC classes, attributes, I2C factory, measurement API, AHT30 quirks.
-* [Circuits integration](core/circuits.md) - Catalog slugs, make-profile, profiles, smoke sketch.
-
-# Traps
-
-* [Fabricate leftovers](traps/fabricate-leftovers.md) - GeneralPurposeIO Circuits + local unit enums; not Fabricate Circuits/sensor contracts.
-* [Local unit enums](traps/local-unit-enums.md) - HumidityUnit / TemperatureUnit live in this package (framework 0.7 has no sensor contracts).
+* [Testing](runbooks/testing.md) - the suite from Packagist on PHP 8.4 to 8.6, NTS and ZTS, and the CI workflow.
+* [Hardware smoke](runbooks/hardware-smoke.md) - the AHT30 on the Pi Zero, through a sketch in a bench app.
 
 # Log
 
-* [Directory update log](log.md)
+* [log.md](log.md)
